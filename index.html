@@ -153,6 +153,27 @@ tr[data-a]{display:table-row;transform:translateX(-80px) rotateY(20deg)}
 .mini i{display:block;height:100%;width:0;background:var(--ac2);transition:width 1.4s var(--ease) 1.6s}
 .slide.on .mini i{width:var(--w)}
 .tag{display:inline-block;padding:2px 14px;border-radius:20px;font-size:22px;font-weight:700;background:var(--ac2);color:var(--ink)}
+/* ===== contribute ===== */
+.gopbtn{display:inline-block;font:700 28px 'Be Vietnam Pro',Arial,sans-serif;background:var(--tomato);color:var(--ink);border:4px solid var(--ink);border-radius:50px;padding:12px 28px;text-decoration:none;cursor:pointer;box-shadow:6px 6px 0 var(--ink);animation:pulse 1.8s ease-in-out infinite;transition:transform .2s}
+.gopbtn:hover{transform:translateY(-3px) scale(1.05)}
+.gopbtn.big{font-size:56px;padding:26px 60px;margin-top:40px;box-shadow:10px 10px 0 var(--ink);background:var(--cream)}
+@keyframes pulse{50%{box-shadow:6px 6px 0 var(--ink),0 0 0 14px rgba(255,77,61,.35)}}
+#hud .gopbtn{margin-right:12px;width:auto;height:auto;line-height:1.2;font-size:26px;border-radius:50px;background:var(--tomato)}
+#modal{position:absolute;inset:0;z-index:100;background:rgba(29,22,48,.72);display:none;align-items:center;justify-content:center}
+#modal.open{display:flex}
+#modal .box{width:1120px;max-height:980px;overflow:auto;background:var(--cream);border:6px solid var(--ink);border-radius:36px;box-shadow:16px 18px 0 var(--ink);padding:36px 48px;animation:pop3 .5s var(--ease)}
+@keyframes pop3{from{opacity:0;transform:perspective(1000px) rotateX(-40deg) scale(.8)}}
+#modal h2{font-size:64px;margin:0 0 6px}
+#modal .lead{font-size:24px;font-weight:600;color:var(--mut);margin-bottom:18px}
+#modal label{display:block;font-size:22px;font-weight:700;margin-top:12px}
+#modal input,#modal select,#modal textarea{width:100%;font:600 26px 'Be Vietnam Pro',Arial,sans-serif;padding:10px 16px;border:4px solid var(--ink);border-radius:16px;background:#fff;color:var(--ink);margin-top:4px}
+#modal textarea{height:90px;resize:none}
+#modal .row{display:flex;gap:20px}#modal .row>div{flex:1}
+#modal .acts{display:flex;gap:16px;margin-top:22px;flex-wrap:wrap}
+#modal .acts button{font:700 26px 'Be Vietnam Pro',Arial,sans-serif;border:4px solid var(--ink);border-radius:50px;padding:12px 26px;cursor:pointer;background:var(--sun);color:var(--ink);box-shadow:5px 5px 0 var(--ink)}
+#modal .acts button.p{background:var(--tomato)}#modal .acts button.c{background:#fff;box-shadow:none}
+#modal .msg{font-size:24px;font-weight:700;color:#0B8F84;margin-top:12px;min-height:30px}
+.usr .dishes .dish{flex:none;width:100%}
 /* ===== chrome ===== */
 #progress{position:absolute;left:0;bottom:0;height:10px;background:var(--ink);width:0;z-index:60;transition:width .9s var(--ease)}
 #progress::after{content:'';position:absolute;right:0;top:-6px;width:22px;height:22px;border-radius:50%;background:var(--tomato);border:4px solid var(--ink)}
@@ -167,77 +188,85 @@ tr[data-a]{display:table-row;transform:translateX(-80px) rotateY(20deg)}
 <div id="wrap"><div id="stage">
 <canvas id="bg" width="1920" height="1080"></canvas>
 <div id="slides"></div>
+<div id="modal"><div class="box"><h2>Góp quán cho hội</h2><p class="lead">Điền càng rõ càng tốt. Quán sẽ thành slide riêng ngay trên máy bạn, có nút Google Maps.</p>
+<label>Tên quán *<input id="g-name" placeholder="Ví dụ: Quán Cô Ba"></label>
+<div class="row"><div><label>Khu vực<select id="g-area"><option>Bình Thạnh</option><option>Gò Vấp</option><option>Phú Nhuận</option><option>Quận khác gần đây</option></select></label></div><div><label>Khoảng giá<input id="g-price" placeholder="Ví dụ: 50–150k / người"></label></div></div>
+<label>Địa chỉ *<input id="g-addr" placeholder="Số nhà, đường, phường"></label>
+<label>Món nên gọi<input id="g-dish" placeholder="Ví dụ: ếch xào sả ớt, lẩu bò"></label>
+<label>Vì sao nên đi?<textarea id="g-why" placeholder="Ngon, rẻ, rộng rãi, có bóng đá..."></textarea></label>
+<label>Tên người góp<input id="g-by" placeholder="Ví dụ: Mai"></label>
+<div class="acts"><button class="p" id="g-add">Thêm vào slide ngay</button><button id="g-copy">Sao chép gửi nhóm chat</button><button id="g-git">Gửi lên GitHub</button><button class="c" id="g-close">Đóng</button></div><p class="msg" id="g-msg"></p></div></div>
 <div id="progress"></div>
 <div id="hint">Bấm chuột, phím cách hoặc mũi tên ← → để chuyển slide · F: toàn màn hình</div>
-<div id="hud"><span id="count">1 / 1</span><button id="prev" aria-label="Slide trước">‹</button><button id="next" aria-label="Slide sau">›</button></div>
+<div id="hud"><a class="gopbtn" href="#" onclick="openModal();return false">+ Góp quán</a><span id="count">1 / 1</span><button id="prev" aria-label="Slide trước">‹</button><button id="next" aria-label="Slide sau">›</button></div>
 </div></div>
 <script>
 const maps=(n,a)=>'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(n+' '+a+' Hồ Chí Minh');
 const split=(t,s=0,st=.45)=>[...t].map((c,i)=>c===' '?'<span style="display:inline-block;width:.28em"></span>':`<span class="ch" data-a style="--i:${s+i*st}">${c}</span>`).join('');
 const cube=(s,t,d,l,top,letters,delay)=>`<div class="scene par" style="left:${l}px;top:${top}px;--d:${d};--dl:${delay}s"><div class="cube" style="--s:${s}px;--t:${t}s">${letters.map(x=>`<i>${x}</i>`).join('')}</div></div>`;
 const PAL=['#FFD9D3','#FFEFB0','#C9F2EC','#FFD3E3','#DCD3FF'];
-const crew=[['Giang','Trưởng ban cổ vũ: tiếng cười to nhất quán.'],['Khánh','Người hô “Dzô!” đầu tiên, khi chưa ai kịp ngồi.'],['Anh Kiên','Đại ca của bàn: ly nào cũng “anh xin”.'],['Chị Nhi','Giám đốc ngân sách, soi hóa đơn nhanh hơn máy scan.'],['Mai','Chuyên gia gọi món: menu chưa mở đã biết món nào ngon.'],['Truyền','Thánh kể chuyện: một chuyện kể ba lần vẫn cười.'],['Phong','Kiến trúc sư slide, tự phong Bộ trưởng Bộ Nhậu.'],['Tú','Chuyên gia “đi vệ sinh” đúng lúc tính tiền.'],['Nhân','Ít nói nhưng gắp mồi nhanh nhất bàn.']];
-const rules=[['01','Giá rẻ','Đa số món vài chục nghìn. Quán nào hơi sang thì ghi rõ để cả nhóm tự cân.'],['02','Đồ ăn ngon','Chỉ chọn quán có món đặc trưng rõ và được nhiều nguồn review nhắc tên.'],['03','Review thật','Điểm sao và số lượt lấy từ Google Maps, Foody. Chỗ nào chưa có số thì nói thẳng.'],['04','Gần nhà','Chỉ trong Bình Thạnh, Gò Vấp. Chạy xe 15 phút là tới, không ai phải đi xa.']];
-const plan=[['1','Chốt quán','Bình chọn trong nhóm trước 17:00 thứ 6. Ai chưa chọn thì ăn theo số đông.'],['2','Tập trung','Hẹn giờ cụ thể. Ai đến trễ thì phạt ly đầu tiên.'],['3','Chia tiền','Chị Nhi giữ bill, chia đều cuối buổi. Không ai được “đi vệ sinh” lúc này.'],['4','Về an toàn','Uống có trách nhiệm. Đã uống thì gọi xe, tuyệt đối không lái xe.']];
+const crew=[['Giang','Cười to tới mức bàn bên tưởng nhà mình trúng số.'],['Khánh','Chưa ngồi đã hô “Dzô!”, ly còn chưa kịp rót.'],['Anh Kiên','Đại ca bàn nhậu: ly nào cũng “anh xin”, xin tới ly thứ 7 thì “anh xin về”.'],['Chị Nhi','Soi hóa đơn kỹ hơn cả thuế vụ, lệch 2 nghìn cũng đòi kiểm toán.'],['Mai','Chưa mở menu đã gọi xong, phục vụ hỏi “chị từng làm ở đây hả?”'],['Truyền','Chuyện kể lần 3 vẫn cười, lần 4 cả bàn cười cho có lệ.'],['Phong','Làm slide 21 trang để chọn quán nhậu, nghiêm túc hơn cả đồ án tốt nghiệp.'],['Tú','Thần “đi vệ sinh”: biến mất đúng 30 giây trước khi bill tới.'],['Nhân','Ít nói, nhưng đũa thì nhanh hơn mạng 5G.']];
+const rules=[['01','Giá rẻ','Cuối tháng ví lép vẫn vào được. Đọc giá xong không phải ra ngoài hít thở.'],['02','Đồ ăn ngon','Ngon tới mức cả bàn quên mất đang cãi nhau ai trả tiền.'],['03','Review thật','Có sao, có số, có nguồn. Không phải review 5 sao của… chính chủ quán.'],['04','Gần nhà','Chạy xe 15 phút là tới. Chưa kịp đói đã có mồi.']];
+const plan=[['1','Chốt quán','Bình chọn trước 17:00 thứ 6. Chọn muộn thì ăn theo, không được chê.'],['2','Tập trung','Đúng giờ thì ngồi, trễ giờ thì phạt ly đầu. Luật rừng, không kháng cáo.'],['3','Chia tiền','Chị Nhi giữ bill. Ai tự nhiên đi vệ sinh lúc này sẽ bị đuổi theo tận cửa.'],['4','Về an toàn','Uống xong thì gọi xe. Ly có thể đầy, nhưng tay lái thì phải tỉnh.']];
 const FP='Nguồn: fptshop.com.vn, Foody, Google Maps và các bài review quán nhậu Bình Thạnh. Giá, giờ có thể thay đổi, nên gọi hỏi trước.';
 const BU='Nguồn: butl.vn, Foody và các bài review quán nhậu Gò Vấp; điểm Google cập nhật 3/2025. Giá, giờ có thể thay đổi.';
 const Q=(area,idx,name,joke,dishes,khen,can,price,unit,rate,hours,hsub,phone,addr,src)=>({t:'rest',area,idx,name,joke,dishes,khen,can,price,unit,rate,hours,hsub,phone,addr,src});
 const slides=[
 {t:'cover'},{t:'crew'},{t:'rules'},
-{t:'sec',cls:'f-tomato',num:'01',title:'BÌNH THẠNH',joke:'Quận của những chiếc bàn nhựa và những ly bia lạnh toát mồ hôi.',count:'6 quán · giá từ 15k'},
-Q('bt',1,'Quán 366','Tên là con số, nhưng hóa đơn không có nhiều số 0.',
+{t:'sec',cls:'f-tomato',num:'01',title:'BÌNH THẠNH',joke:'Ly bia lạnh tới mức mồ hôi ly còn nhiều hơn mồ hôi người.',count:'6 quán · giá từ 15k'},
+Q('bt',1,'Quán 366','Tên 366 như năm nhuận: cứ 4 năm mới thấy quán vắng khách.',
  [['Hàu nướng phô mai','~10–16k mỗi con theo khách'],['Sò huyết rang muối','món bán chạy nhất quán'],['Nghêu hấp sả','nhậu bia rất hợp']],
  ['Hải sản tươi, giá hợp lý (nhiều khách nhận xét)','Đông khách, bài nào cũng nhắc tên'],['18:00–21:00 hay hết bàn, nên đến sớm','Trong nhà hơi bí; vài món đã tăng giá'],
  {a:30,b:120,suf:'k'},'đồng / món',{r:4.1,max:5,txt:'/5',sub:'229 đánh giá trên Google (2/2025)'},'15:00','đến 23:00 mỗi ngày','0907 420 052','366 Chu Văn An, P.12, Bình Thạnh',FP),
-Q('bt',2,'Quán Cà Kê','Ngồi cà kê dê ngỗng thoải mái, tên quán đã cho phép sẵn.',
+Q('bt',2,'Quán Cà Kê','Cà kê dê ngỗng tới khuya, chủ quán phải tắt đèn để nhắc khéo.',
  [['Sụn gà chiên nước mắm','~60k theo 1 khách'],['Lẩu khổ qua thác lác','chả cá thác lác làm tay'],['Mực nướng muối ớt','mồi nhậu kinh điển']],
  ['Sụn gà giòn ngoài, dai trong, rất hợp bia','Lẩu thác lác được khen đáng tiền'],['Đông khách thì lên món chậm','Quán 2 tầng nằm trong hẻm, hơi khó tìm'],
  {a:50,b:110,suf:'k'},'đồng / người',{r:4.0,max:5,txt:'/5',sub:'Google · Foody 6,6/10 (146 bình luận)'},'17:00','đến 22:00 (các nguồn lệch)','0907 958 175','356/9 Bạch Đằng, P.14, Bình Thạnh',FP),
-Q('bt',3,'Ốc Hihi 22','Ăn ốc xong cười “hihi”, nhìn hóa đơn cười tiếp.',
+Q('bt',3,'Ốc Hihi 22','Ăn ốc “hihi”, trả tiền cũng “hihi”, vì giá mềm hơn ruột ốc.',
  [['Mâm ốc 7 món','~145k theo Foody'],['Ốc gai','khách khen nhiều'],['Ốc hương','ngon, nêm vừa miệng']],
  ['Ốc gai, ốc hương ngon, nguyên liệu tươi','Quán sạch sẽ, tặng trái cây tráng miệng (theo Foody)'],['Quán nhỏ, đông lúc 18:00–20:00','Càng ghẹ ít thịt; giá mâm ốc các nguồn lệch nhau'],
  {a:20,b:160,suf:'k'},'đồng / món',null,'11:00','đến 23:30 mỗi ngày','0913 095 590','32 Trần Quý Cáp, P.11, Bình Thạnh',FP),
-Q('bt',4,'Bồng Sơ Quán','Lẩu đuôi bò: đuôi thì dài, giá thì ngắn.',
+Q('bt',4,'Bồng Sơ Quán','Ăn lẩu đuôi bò xong, bụng tròn như cái nồi, ví nhẹ như đuôi bò vẫy.',
  [['Lẩu đuôi bò','món đặc trưng của quán'],['Chân gà “quái thú”','được khách khen hơn lẩu'],['Món nhậu bình dân','gọi kèm cho đủ bàn']],
  ['Nước lẩu ngọt xương, thịt bò mềm','Quán 2 tầng, view bờ kè buổi tối, gần chân cầu Hoàng Hoa Thám'],['1 review cũ (2015) chê nhiều bột ngọt','Một trang ghi đã đóng cửa: gọi xác nhận trước khi đi'],
  {a:50,b:110,suf:'k'},'đồng / người',{r:6.8,max:10,txt:'/10',sub:'điểm Foody, mức trung bình'},'10:00','đến 23:00 (cần xác nhận)','0342 488 352','67/37 Đinh Tiên Hoàng, P.3, Bình Thạnh',FP),
-Q('bt',5,'Quán Út Trang','Nướng tại bàn: tự nướng thì khỏi chê ai nướng cháy.',
+Q('bt',5,'Quán Út Trang','Nướng tại bàn: cháy là lỗi của mình, ngon là công của quán. Đời công bằng thế đấy.',
  [['Lẩu Thái','~150k, bài review gọi là món ngon nhất'],['Thỏ nướng muối ớt','món nướng tại bàn'],['Gan heo xào tỏi','mồi nhậu nhanh gọn']],
  ['Thực đơn đa dạng, khoảng 25 món nướng tại bàn','Giá hợp lý, khách nhận xét dễ chịu'],['Phục vụ hơi chậm, cơ sở vật chất khá cũ','Giờ mở lệch nhau (12:00–21:00 hoặc 07:00–22:00)'],
  {a:15,b:290,suf:'k'},'đồng / món',{r:4.0,max:5,txt:'/5',sub:'điểm Google theo các bài review'},'12:00','đến 21:00 (nguồn lệch)','0903 313 373','70 Bình Lợi, P.13, Bình Thạnh',FP),
-Q('bt',6,'Quán Gió Sông','Gió sông thổi mát, hóa đơn không làm nóng đầu.',
+Q('bt',6,'Quán Gió Sông','Gió sông mát rượi, mát tới nỗi quên mất mình đã gọi lượt thứ 5.',
  [['Cá lăng nướng muối ớt','món đặc trưng'],['Tôm sú nướng','hải sản nướng tại quán'],['Lẩu cua đồng, cua rang me','món sông nước']],
  ['Ngồi ven sông thoáng mát, hợp nhậu nhóm bạn','Thực đơn rộng: cua, ghẹ, cá lăng, tôm sú'],['Giá các nguồn lệch rất xa (50k đến 500k mỗi người), hỏi kỹ trước','Giờ mở lệch (7:00 đến 23:59); vài bài ghi nhầm địa chỉ'],
  {a:50,b:200,suf:'k'},'đồng / người (theo Foody)',{r:4.1,max:5,txt:'/5',sub:'điểm Google theo Greensm'},'09:30','đến 22:30 (nguồn lệch)','0918 661 771','106/47/2 Bình Lợi, P.13, Bình Thạnh',FP),
-{t:'sec',cls:'f-teal',num:'02',title:'GÒ VẤP',joke:'Thủ phủ của quán nhậu: đi đâu cũng thấy mồi, thấy bia.',count:'5 quán · có điểm Google thật'},
-Q('gv',1,'Tài Vượng 2','Quán chúc “tài vượng”, nhậu xong ví vẫn vượng.',
+{t:'sec',cls:'f-teal',num:'02',title:'GÒ VẤP',joke:'Mở mắt ra là thấy mồi, mở miệng ra là thấy bia.',count:'5 quán · có điểm Google thật'},
+Q('gv',1,'Tài Vượng 2','Vào quán “tài vượng”, ra về vượng bụng, vượng mỡ, còn ví thì vượng… sự nhẹ.',
  [['Lẩu ếch măng cay','kiểu miền Bắc, món chủ lực'],['Cá chép om dưa','đưa cơm, đưa bia'],['Sụn gà cháy tỏi','mồi giòn, giá mềm']],
  ['Lẩu ếch ngon, giá vừa phải','Nhân viên nhiệt tình, sân vườn thoáng mát'],['Nằm hơi lùi khỏi vòng xoay Phạm Văn Đồng','Giờ mở các nguồn lệch nhau, gọi trước'],
  {a:55,b:249,suf:'k'},'đồng / món',{r:4.4,max:5,txt:'/5',sub:'284 đánh giá trên Google'},'10:30','đến 02:00 (theo Google)','0903 130 168','35 Phạm Văn Đồng, P.3, Gò Vấp',BU),
-Q('gv',2,'BBQ Garden','4,9 sao: cao hơn điểm thi cuối kỳ của cả hội cộng lại.',
+Q('gv',2,'BBQ Garden','4,9 sao: cao hơn điểm thi của cả hội cộng lại rồi chia đôi.',
  [['Cuốn nấm bò','từ ~69k, khách khen nhiều'],['Ba chỉ bò Mỹ nướng','nướng không khói'],['Lẩu kim chi','gọi kèm nướng']],
  ['Nướng và lẩu không khói, ngồi không bị ám mùi','Tặng kim chi, rau, kem sau bữa (theo khách)'],['Giá các nguồn lệch (20k–500k/người), hỏi kỹ combo','Ngừng nhận order lúc ~22:00'],
  {pre:'~',a:150,b:200,suf:'k'},'đồng / người (ước tính)',{r:4.9,max:5,txt:'/5',sub:'2.737 đánh giá trên Google'},'11:00','đến 23:00 mỗi ngày','Xem trên Maps','108/4 Nguyễn Văn Khối, P.9, Gò Vấp',BU),
-Q('gv',3,'Tư Trì','Ăn bồ câu nướng mà không cần chờ bồ câu… đưa thư.',
+Q('gv',3,'Tư Trì','Ăn bồ câu nướng xong đừng hỏi nó có mang thư của ai không.',
  [['Bồ câu Nhật nướng','món đặc trưng'],['Gỏi hoa hẹ bao tử','mồi nhẹ, đỡ ngấy'],['Gà nướng mọi','hoặc lẩu cá lăng']],
  ['Google 4,1/5 từ 781 lượt, điểm ổn định','Thực đơn đa dạng, hợp nhóm đông'],['Nguồn chưa ghi giờ mở: gọi hỏi trước','Chưa có nhiều review chi tiết, nên xem thêm trên Maps'],
  {a:100,b:200,suf:'k'},'đồng / người',{r:4.1,max:5,txt:'/5',sub:'781 đánh giá trên Google'},'Hỏi quán','nguồn chưa ghi giờ mở','Xem trên Maps','499 Lê Văn Thọ, P.8, Gò Vấp',BU),
-Q('gv',4,'Lộ Thiên Quán','Tên quán là lộ thiên, nên đừng hỏi “có mái che không”.',
+Q('gv',4,'Lộ Thiên Quán','Quán lộ thiên: mưa thì “lộ”, nắng thì “thiên”, phải gọi thêm bia để chữa cháy.',
  [['Bồ câu rôti','món có tiếng của quán'],['Gà tiềm ớt hiểm','cay nóng, hợp trời mát'],['Cá điêu hồng hấp','kiểu Hồng Kông']],
  ['Không gian rộng, giá bình dân','Mở khuya tới 01:00, tiện nhậu muộn'],['Điểm Google thấp nhất nhóm (3,8/5)','Có 2 chi nhánh, nhớ chọn đúng địa chỉ'],
  {a:120,b:150,suf:'k'},'đồng / người',{r:3.8,max:5,txt:'/5',sub:'927 đánh giá trên Google'},'11:00','đến 01:00 sáng','Xem trên Maps','222 Nguyễn Oanh, P.17, Gò Vấp (còn CN 526 Lê Quang Định)',BU),
-Q('gv',5,'Núi Ngự Quán','Quán tên Núi Ngự, nhưng chỉ cần leo… lên ghế là đủ.',
+Q('gv',5,'Núi Ngự Quán','Tên quán là Núi, nhậu xong mới thấy núi thật: núi vỏ lon chất trước mặt.',
  [['Cá lóc nướng trui','món chủ lực của quán'],['Lẩu mắm miền Tây','đậm đà, ăn nóng'],['Tôm nướng muối ớt','mồi nhậu hợp bia']],
  ['Sân vườn thoáng, có view sông','Giá hợp lý, khoảng 100–150k mỗi người'],['Có khách chê cơm chiên hơi khô, thịt bò hơi dai','Cuối tuần đông, nên đặt bàn trước'],
  {a:100,b:150,suf:'k'},'đồng / người',{r:4.0,max:5,txt:'/5',sub:'698 đánh giá trên Google'},'Hỏi quán','nguồn chưa ghi giờ mở','Xem trên Maps','245/25 Đường số 20, P.5, Gò Vấp',BU),
-{t:'backup'},{t:'compare',area:'bt'},{t:'compare',area:'gv'},{t:'plan'},{t:'end'}];
+{t:'backup'},{t:'compare',area:'bt'},{t:'compare',area:'gv'},{t:'gop'},{t:'plan'},{t:'end'}];
 const bk=[['Những Người Bạn','4,2/5 · 3.042 đánh giá Google','180–300k / người','14 Phan Văn Trị, P.7, Gò Vấp','Sân vườn rộng 4.000 m², hơn 30 phòng riêng. Hợp dịp đặc biệt, giá cao hơn nhóm chính.'],['Hầm Rượu Trần Long','4,3/5 · 149 đánh giá Google','từ 49k / món','545 Nguyễn Oanh, P.17, Gò Vấp','Món Âu–Việt, hải sản nuôi sẵn trong bể. Đắt hơn mặt bằng chung Gò Vấp.'],['Tá Lả Quán','4,1/5 · 303 đánh giá Google','150–250k / người','339 Phạm Văn Đồng, P.1, Gò Vấp','Dê nướng ống trúc, lẩu cá bớp. Không gian thoáng, có chiếu bóng đá.'],['Ba Gác (rooftop)','4,3/5 · 3.215 đánh giá Google','250–300k / người','1 Quang Trung, P.10, Gò Vấp','Beer garden trên cao, bò tảng nướng đá. Giá cao, hợp dịp ăn mừng.']];
 const rows=[['Quán 366','bt','30–120k',82,'4,1','Hải sản, hàu, sò'],['Cà Kê','bt','50–110k',80,'4,0','Sụn gà, lẩu thác lác'],['Ốc Hihi 22','bt','20–160k',0,'—','Ốc, mâm ốc 7 món'],['Bồng Sơ Quán','bt','50–110k',68,'6,8/10','Lẩu đuôi bò'],['Út Trang','bt','15–290k',80,'4,0','Nướng tại bàn, lẩu Thái'],['Gió Sông','bt','50–200k',82,'4,1','Cá lăng nướng, cua'],['Tài Vượng 2','gv','55–249k',88,'4,4','Lẩu ếch, cá chép om'],['BBQ Garden','gv','~150–200k',98,'4,9','Nướng, lẩu không khói'],['Tư Trì','gv','100–200k',82,'4,1','Bồ câu, gà nướng'],['Lộ Thiên Quán','gv','120–150k',76,'3,8','Bồ câu rôti, gà tiềm'],['Núi Ngự Quán','gv','100–150k',80,'4,0','Cá lóc nướng trui']];
 const tot={bt:0,gv:0};slides.forEach(x=>{if(x.t==='rest')tot[x.area]++});
 const AR={bt:'Bình Thạnh',gv:'Gò Vấp'};
 function build(s,ix){
  const tt=['cube','flip','zoom','spin'][ix%4];
- const wrap=(cls,inner,extra='')=>`<section class="slide t-${tt} ${cls||''}" ${extra}>${inner}</section>`;
+ const wrap=(cls,inner,extra='')=>`<section class="slide t-${tt} ${cls||''}" data-k="${s.t}" ${extra}>${inner}</section>`;
  switch(s.t){
  case 'cover':return wrap('cover',`<div style="position:absolute;inset:0;z-index:0">${cube(300,16,40,1380,180,['Đ','B','T','H','S','V'],.9)}${cube(170,11,70,1640,640,['H','S','V','Đ','B','T'],1.2)}${cube(110,9,55,1280,730,['!','Dzô','!','Dzô','!','!'],1.5)}</div><div style="position:relative;z-index:1"><p class="eyebrow" data-a style="--i:0">Hội nhậu chính thức · Tối thứ 6</p><div class="tt" style="margin-top:44px">${split('ĐỘNG BÀN TƠ',2)}</div><span class="hsv">${split('HSV',9)}</span><p class="sub" data-a style="--i:13">Bản đồ nhậu Sài Gòn: Bình Thạnh và Gò Vấp. Ngon, giá rẻ, có review thật và link Google Maps.</p><div class="bar" data-a style="--i:15"></div></div>`);
  case 'crew':return wrap('',`<p class="eyebrow" data-a style="--i:0">Đội hình tối thứ 6</p><h2 data-a style="--i:1;margin-top:14px">9 chiến binh ĐỘNG BÀN TƠ</h2><div class="ringwrap" data-a="soft" style="--i:3"><div class="ring">${crew.map((c,i)=>`<div class="rc" style="--k:${i};--bg:${PAL[i%5]}"><div class="av">${c[0].replace('Anh ','').replace('Chị ','')[0]}</div><h3>${c[0]}</h3><p>${c[1]}</p></div>`).join('')}</div></div><p class="foot" style="bottom:36px">Vòng tròn tự xoay. Rê chuột vào để dừng lại.</p>`);
@@ -254,24 +283,25 @@ function build(s,ix){
 <div class="rr" data-a="right" style="--i:2"><div class="tilt"><div class="glare"></div><div class="head"><p class="k" style="color:var(--ink)">Khoảng giá</p></div><div class="body"><p class="price ${(s.price.pre||'').length?'sm':''}">${price}</p><p class="unit">${s.unit}</p><div class="sep"></div><p class="k">Điểm đánh giá</p>${rate}<div class="sep"></div><div class="hours"><div><p class="k">Giờ mở cửa</p><p class="v">${s.hours}</p></div><p class="s" style="text-align:right;max-width:200px">${s.hsub}</p></div><p class="s" style="margin-top:10px">Điện thoại: <b>${s.phone}</b></p><a class="btn" href="${maps(s.name,s.addr)}" target="_blank" rel="noopener">Mở Google Maps</a></div></div></div><p class="foot">${s.src}</p>`);}
  case 'backup':return wrap('',`<p class="eyebrow" data-a style="--i:0">Phương án dự phòng</p><h2 data-a style="--i:1;margin-top:14px">Hết chỗ thì còn 4 cái tên này</h2><div class="bkgrid">${bk.map((b,i)=>`<div data-a="flip" style="--i:${3+i*1.5}"><div class="bk" style="--bg:${PAL[(i+2)%5]}"><div class="glare"></div><h3>${b[0]}</h3><p class="r">${b[1]}</p><p class="pr">${b[2]}</p><p class="t">${b[4]}</p><a class="btn" href="${maps(b[0],b[3])}" target="_blank" rel="noopener">Google Maps</a></div></div>`).join('')}</div><p class="foot">Nguồn: butl.vn, fptshop.com.vn, pasgo.vn. Điểm Google cập nhật 3/2025.</p>`);
  case 'compare':return wrap('',`<p class="eyebrow" data-a style="--i:0">Tổng kết ${AR[s.area]}</p><h2 data-a style="--i:1;margin:14px 0 6px">${AR[s.area]}: ${rows.filter(r=>r[1]===s.area).length} quán, một bảng, hết cãi nhau</h2><table><tr data-a style="--i:2"><th>Quán</th><th>Khu vực</th><th>Giá (đồng)</th><th>Điểm đánh giá</th><th>Nên thử</th></tr>${rows.filter(r=>r[1]===s.area).map((r,i)=>`<tr data-a style="--i:${3+i*.8};--ac2:${r[1]==='bt'?'#FF4D3D':'#12B5A6'}"><td>${r[0]}</td><td><span class="tag">${AR[r[1]]}</span></td><td>${r[2]}</td><td>${r[3]?`<span class="mini"><i style="--w:${r[3]}%"></i></span>${r[4]}`:'Xem trên Maps'}</td><td>${r[5]}</td></tr>`).join('')}</table><p class="foot">Điểm Google/Foody lấy từ các bài review (Google cập nhật 3/2025). Xem điểm hiện tại trên Maps trước khi đi.</p>`);
+ case 'gop':return wrap('gv',`<div class="fill f-sun"></div><div style="position:absolute;inset:0">${cube(240,15,45,1400,170,['+','Đ','B','T','H','S'],.8)}${cube(140,10,70,1640,650,['H','S','V','+','Đ','B'],1.1)}</div><div style="position:relative"><p class="eyebrow" data-a style="--i:0">Cả hội cùng làm slide</p><h2 data-a style="--i:1;margin:20px 0 12px;font-size:150px">Quán bạn biết<br>còn ngon hơn?</h2><p class="sub" data-a style="--i:3">Góp quán vào đây. Điền tên, địa chỉ, món ngon và lý do. Quán sẽ hiện thành slide riêng ngay trên máy bạn, kèm nút Google Maps.</p><a class="gopbtn big" data-a="soft" style="--i:5" href="#" onclick="openModal();return false">+ GÓP QUÁN NGAY</a><p class="note" data-a style="--i:7">Muốn cả hội cùng thấy: bấm “Sao chép gửi nhóm chat” trong form rồi dán vào nhóm, hoặc “Gửi lên GitHub”. Phong sẽ cập nhật vào slide chung.</p></div>`);
  case 'plan':return wrap('',`<p class="eyebrow" data-a style="--i:0">Kế hoạch tối thứ 6</p><h2 data-a style="--i:1;margin-top:14px">Luật chơi của ĐỘNG BÀN TƠ</h2><div class="grid4">${plan.map((c,i)=>`<div data-a="flip" style="--i:${3+i*1.6}"><div class="tcard" style="--bg:${PAL[(i+1)%5]}"><div class="glare"></div><p class="num">${c[0]}</p><h3>${c[1]}</h3><p>${c[2]}</p></div></div>`).join('')}</div>`);
  case 'end':return wrap('cover end',`<div style="position:absolute;inset:0;z-index:0">${cube(260,13,40,1360,120,['Đ','B','T','H','S','V'],.8)}${cube(150,10,60,1600,640,['H','S','V','Đ','B','T'],1.1)}${cube(100,8,55,1250,720,['!','Dzô','!','Dzô','!','!'],1.4)}</div><div style="position:relative;z-index:1"><div class="tt">${split('DZÔ!',0,.8)}</div><p class="sub" data-a style="--i:6">Hẹn cả hội tối thứ 6: Phong, Giang, Khánh, anh Kiên, chị Nhi, Mai, Truyền, Tú, Nhân.</p><div class="bar" data-a style="--i:8"></div><p class="note" data-a style="--i:9">Giá và giờ mở cửa lấy từ các bài review, có thể đã thay đổi. Nên gọi trước khi đi. Uống có trách nhiệm.</p></div>`);}
 }
 const host=document.getElementById('slides');
 host.innerHTML=slides.map(build).join('');
-const els=[...host.children],N=els.length;
+let els=[...host.children],N=els.length;
 const fmt=(v,d)=>{let[i,f]=v.toFixed(d).split('.');i=i.replace(/\B(?=(\d{3})+(?!\d))/g,'.');return f?i+','+f:i};
 function counters(el){el.querySelectorAll('[data-count]').forEach(n=>{const to=+n.dataset.count,d=+(n.dataset.dec||0),t0=performance.now()+1000,dur=1500;n.textContent=fmt(0,d);(function f(t){const k=Math.max(0,Math.min(1,(t-t0)/dur)),e=1-Math.pow(1-k,3);n.textContent=fmt(to*e,d);if(k<1&&el.classList.contains('on'))requestAnimationFrame(f)})(performance.now())})}
 let cur=-1,busy=false;
 function show(i,instant){els.forEach((e,k)=>{e.classList.toggle('on',k===i);e.classList.toggle('before',k<i);e.classList.toggle('after',k>i)});
  cur=i;document.getElementById('count').textContent=(i+1)+' / '+N;document.getElementById('progress').style.width=((i+1)/N*100)+'%';history.replaceState(null,'','#'+(i+1));counters(els[i]);document.getElementById('hint').style.opacity=i===0?1:0;
- if(slides[i].t==='end')setTimeout(()=>burst(160),900)}
+ if(els[i].dataset.k==='end')setTimeout(()=>burst(160),900)}
 function go(i){if(busy||i<0||i>=N||i===cur)return;busy=true;show(i);setTimeout(()=>busy=false,900)}
 const next=()=>go(cur+1),prev=()=>go(cur-1);
-document.addEventListener('keydown',e=>{if(['ArrowRight','ArrowDown','PageDown',' ','Enter'].includes(e.key)){e.preventDefault();next()}else if(['ArrowLeft','ArrowUp','PageUp','Backspace'].includes(e.key)){e.preventDefault();prev()}else if(e.key==='Home')go(0);else if(e.key==='End')go(N-1);else if(e.key==='f'||e.key==='F'){document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen()}});
+document.addEventListener('keydown',e=>{if(e.target.closest&&e.target.closest('input,textarea,select'))return;if(document.getElementById('modal').classList.contains('open')){if(e.key==='Escape')closeModal();return}if(['ArrowRight','ArrowDown','PageDown',' ','Enter'].includes(e.key)){e.preventDefault();next()}else if(['ArrowLeft','ArrowUp','PageUp','Backspace'].includes(e.key)){e.preventDefault();prev()}else if(e.key==='Home')go(0);else if(e.key==='End')go(N-1);else if(e.key==='f'||e.key==='F'){document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen()}});
 document.getElementById('next').onclick=e=>{e.stopPropagation();next()};
 document.getElementById('prev').onclick=e=>{e.stopPropagation();prev()};
-document.getElementById('stage').addEventListener('click',e=>{if(e.target.closest('a,button'))return;const r=e.currentTarget.getBoundingClientRect();(e.clientX-r.left>r.width*.25)?next():prev()});
+document.getElementById('stage').addEventListener('click',e=>{if(e.target.closest('a,button,#modal,input,select,textarea,.gopbtn'))return;const r=e.currentTarget.getBoundingClientRect();(e.clientX-r.left>r.width*.25)?next():prev()});
 let tx=0;addEventListener('touchstart',e=>tx=e.touches[0].clientX);addEventListener('touchend',e=>{const d=e.changedTouches[0].clientX-tx;if(Math.abs(d)>50)d<0?next():prev()});
 let scale=1;function fit(){scale=Math.min(innerWidth/1920,innerHeight/1080);document.getElementById('stage').style.transform=`scale(${scale})`}
 addEventListener('resize',fit);fit();
@@ -298,6 +328,25 @@ function draw(t){cx.fillStyle='#FFF7E8';cx.fillRect(0,0,1920,1080);
  conf=conf.filter(p=>p.life<260);conf.forEach(p=>{p.life++;p.vy+=.55;p.vx*=.992;p.x+=p.vx;p.y+=p.vy;p.r+=p.vr;cx.save();cx.translate(p.x,p.y);cx.rotate(p.r);cx.fillStyle=p.c;cx.strokeStyle='#1D1630';cx.lineWidth=2;cx.fillRect(-p.w/2,-p.h/2,p.w,p.h);cx.strokeRect(-p.w/2,-p.h/2,p.w,p.h);cx.restore()});
  requestAnimationFrame(draw)}
 requestAnimationFrame(draw);
+
+const esc=t=>String(t||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const FUN=['Quán do hội tự phát hiện: nếu dở thì người góp trả tiền.','Người góp quán chịu trách nhiệm… ăn trước để thử độc.','Quán này chưa có sao, nhưng có tâm của người giới thiệu.','Nghe nói ngon. Nghe ai? Nghe người góp, tin hay không tùy bụng.'];
+let gopList=[];try{gopList=JSON.parse(localStorage.getItem('dbt_gop')||'[]')}catch(e){}
+function userSlide(d,idx){const tt=['cube','flip','zoom','spin'][idx%4];return `<section class="slide t-${tt} gv usr" data-k="user"><div class="rl"><div data-a style="--i:0"><span class="chip">Hội góp · bởi ${esc(d.by||'ẩn danh')}</span></div><h2 data-a style="--i:1">${esc(d.name)}</h2><p class="joke" data-a style="--i:2">“${FUN[idx%FUN.length]}”</p><div class="dishes"><div class="dish" data-a="flip" style="--i:3"><p class="k2">Nên gọi</p><h3>${esc(d.dish||'Hỏi người góp')}</h3><p>do người góp gợi ý</p></div></div><div class="cols"><div class="col good" data-a style="--i:5"><h4>Vì sao nên đi</h4><ul><li>${esc(d.why||'Người góp chưa ghi lý do, hỏi trực tiếp nhé.')}</li></ul></div></div><p class="addr" data-a style="--i:6">${esc(d.addr)} · ${esc(d.area)}</p></div><div class="rr" data-a="right" style="--i:2"><div class="tilt"><div class="glare"></div><div class="head"><p class="k" style="color:var(--ink)">Khoảng giá</p></div><div class="body"><p class="price sm" style="font-size:56px;white-space:normal">${esc(d.price||'Chưa ghi giá')}</p><div class="sep"></div><p class="s">Thông tin do người góp cung cấp, chưa kiểm chứng. Nên xem điểm và giờ mở trên Maps.</p><a class="btn" href="${maps(d.name,d.addr)}" target="_blank" rel="noopener">Mở Google Maps</a><a class="btn" style="background:#fff;color:var(--ink);border:3px solid var(--ink)" href="#" onclick="delGop(${d.id});return false">Xóa slide này</a></div></div></div></section>`}
+function insertGop(d,go){const planEl=els.find(e=>e.dataset.k==='plan');const idx=els.indexOf(planEl);const wrapEl=document.createElement('div');wrapEl.innerHTML=userSlide(d,idx);const el=wrapEl.firstElementChild;host.insertBefore(el,planEl);els=[...host.children];N=els.length;if(go){show(els.indexOf(el))}else{show(Math.max(cur,0))}}
+function delGop(id){gopList=gopList.filter(x=>x.id!==id);localStorage.setItem('dbt_gop',JSON.stringify(gopList));const el=els.find(e=>e.dataset.k==='user'&&e.innerHTML.includes('delGop('+id+')'));if(el){const i=els.indexOf(el);el.remove();els=[...host.children];N=els.length;show(Math.min(i,N-1))}}
+const $=id=>document.getElementById(id);
+function openModal(){$('modal').classList.add('open');$('g-msg').textContent='';setTimeout(()=>$('g-name').focus(),50)}
+function closeModal(){$('modal').classList.remove('open')}
+function data(){return{id:Date.now(),name:$('g-name').value.trim(),area:$('g-area').value,price:$('g-price').value.trim(),addr:$('g-addr').value.trim(),dish:$('g-dish').value.trim(),why:$('g-why').value.trim(),by:$('g-by').value.trim()}}
+function need(d){if(!d.name||!d.addr){$('g-msg').style.color='#D93222';$('g-msg').textContent='Cần điền ít nhất tên quán và địa chỉ nhé.';return false}return true}
+const txt=d=>`QUÁN GÓP CHO ĐỘNG BÀN TƠ HSV\nTên quán: ${d.name}\nKhu vực: ${d.area}\nĐịa chỉ: ${d.addr}\nGiá: ${d.price||'chưa rõ'}\nMón nên gọi: ${d.dish||'chưa rõ'}\nVì sao nên đi: ${d.why||'chưa rõ'}\nNgười góp: ${d.by||'ẩn danh'}\nMaps: ${decodeURIComponent(maps(d.name,d.addr))}`.replace(/\\n/g,'\n');
+$('g-close').onclick=closeModal;
+$('modal').addEventListener('mousedown',e=>{if(e.target===$('modal'))closeModal()});
+$('g-add').onclick=()=>{const d=data();if(!need(d))return;gopList.push(d);localStorage.setItem('dbt_gop',JSON.stringify(gopList));closeModal();insertGop(d,true);['g-name','g-price','g-addr','g-dish','g-why'].forEach(i=>$(i).value='')};
+$('g-copy').onclick=async()=>{const d=data();if(!need(d))return;const t=txt(d).replace(/\\n/g,'\n');try{await navigator.clipboard.writeText(t);$('g-msg').style.color='#0B8F84';$('g-msg').textContent='Đã sao chép! Dán vào nhóm chat Zalo hoặc Messenger nhé.'}catch(e){prompt('Sao chép nội dung này:',t)}};
+$('g-git').onclick=()=>{const d=data();if(!need(d))return;window.open('https://github.com/mynameisphongg/dong-ban-to-hsv/issues/new?title='+encodeURIComponent('Góp quán: '+d.name)+'&body='+encodeURIComponent(txt(d).replace(/\\n/g,'\n')),'_blank','noopener')};
+gopList.forEach(d=>insertGop(d,false));
 const start=Math.max(0,Math.min(N-1,(parseInt(location.hash.slice(1))||1)-1));
 els.forEach(e=>{e.style.transition='none'});show(start);requestAnimationFrame(()=>requestAnimationFrame(()=>els.forEach(e=>e.style.transition='')));
 </script>
