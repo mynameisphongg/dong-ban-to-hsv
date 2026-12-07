@@ -217,57 +217,57 @@ const maps=(n,a)=>'https://www.google.com/maps/search/?api=1&query='+encodeURICo
 const split=(t,s=0,st=.45)=>[...t].map((c,i)=>c===' '?'<span style="display:inline-block;width:.28em"></span>':`<span class="ch" data-a style="--i:${s+i*st}">${c}</span>`).join('');
 const cube=(s,t,d,l,top,letters,delay)=>`<div class="scene par" style="left:${l}px;top:${top}px;--d:${d};--dl:${delay}s"><div class="cube" style="--s:${s}px;--t:${t}s">${letters.map(x=>`<i>${x}</i>`).join('')}</div></div>`;
 const PAL=['#FFD9D3','#FFEFB0','#C9F2EC','#FFD3E3','#DCD3FF'];
-const crew=[['Giang','Cười to tới mức bàn bên tưởng nhà mình trúng số.'],['Khánh','Chưa ngồi đã hô “Dzô!”, ly còn chưa kịp rót.'],['Anh Kiên','Đại ca bàn nhậu: ly nào cũng “anh xin”, xin tới ly thứ 7 thì “anh xin về”.'],['Chị Nhi','Soi hóa đơn kỹ hơn cả thuế vụ, lệch 2 nghìn cũng đòi kiểm toán.'],['Mai','Chưa mở menu đã gọi xong, phục vụ hỏi “chị từng làm ở đây hả?”'],['Truyền','Chuyện kể lần 3 vẫn cười, lần 4 cả bàn cười cho có lệ.'],['Phong','Làm slide 21 trang để chọn quán nhậu, nghiêm túc hơn cả đồ án tốt nghiệp.'],['Tú','Thần “đi vệ sinh”: biến mất đúng 30 giây trước khi bill tới.'],['Nhân','Ít nói, nhưng đũa thì nhanh hơn mạng 5G.']];
-const rules=[['01','Giá rẻ','Cuối tháng ví lép vẫn vào được. Đọc giá xong không phải ra ngoài hít thở.'],['02','Đồ ăn ngon','Ngon tới mức cả bàn quên mất đang cãi nhau ai trả tiền.'],['03','Review thật','Có sao, có số, có nguồn. Không phải review 5 sao của… chính chủ quán.'],['04','Gần nhà','Chạy xe 15 phút là tới. Chưa kịp đói đã có mồi.']];
-const plan=[['1','Chốt quán','Bình chọn trước 17:00 thứ 6. Chọn muộn thì ăn theo, không được chê.'],['2','Tập trung','Đúng giờ thì ngồi, trễ giờ thì phạt ly đầu. Luật rừng, không kháng cáo.'],['3','Chia tiền','Chị Nhi giữ bill. Ai tự nhiên đi vệ sinh lúc này sẽ bị đuổi theo tận cửa.'],['4','Về an toàn','Uống xong thì gọi xe. Ly có thể đầy, nhưng tay lái thì phải tỉnh.']];
+const crew=[['Giang','Cười to tới mức bàn bên tưởng nhà mình trúng số, quay sang hỏi xin tờ vé.'],['Khánh','Chưa ngồi đã hô “Dzô!”, ly còn chưa rót mà tiếng cụng ly đã vang cả quán.'],['Anh Kiên','Đại ca bàn nhậu: ly nào cũng “anh xin”. Xin tới ly thứ 7 thì đổi thành “anh xin… về”.'],['Chị Nhi','Soi hóa đơn kỹ hơn cả thuế vụ. Lệch 2 nghìn thôi là đòi kiểm toán cả quán.'],['Mai','Chưa mở menu đã gọi xong. Phục vụ nhìn chị rồi hỏi: “Chị từng làm ở đây hả?”'],['Truyền','Chuyện kể lần 3 vẫn cười. Lần 4 cả bàn cười cho có lệ, lần 5 bắt đầu giả vờ nghe điện thoại.'],['Phong','Làm hơn 20 slide để chọn một quán nhậu. Nghiêm túc hơn cả đồ án tốt nghiệp, mà không ai trả lương.'],['Tú','Thần “đi vệ sinh”: biến mất đúng 30 giây trước khi bill tới, quay lại đúng lúc người ta trả xong.'],['Nhân','Ít nói, nhưng đũa thì nhanh hơn mạng 5G. Ngẩng lên nhìn thì đĩa mồi đã sạch bóng.']];
+const rules=[['01','Giá rẻ','Cuối tháng ví lép vẫn vào được. Đọc giá xong không phải ra ngoài hít thở, cũng không phải gọi ba mẹ.'],['02','Đồ ăn ngon','Ngon tới mức cả bàn quên luôn đang cãi nhau xem ai trả tiền, cho tới khi bill đến.'],['03','Review thật','Có sao, có số, có nguồn. Không phải review 5 sao do cô em họ của chủ quán viết.'],['04','Gần nhà','Chạy xe 15 phút là tới. Chưa kịp đói thì mồi đã lên, chưa kịp cãi nhau chỗ ngồi thì đã có bàn.']];
+const plan=[['1','Chốt quán','Bình chọn trước 17:00 thứ 6. Ai chọn muộn thì ăn theo, tuyệt đối không được chê “sao chọn quán này”.'],['2','Tập trung','Đúng giờ thì ngồi, trễ giờ thì phạt ly đầu. Luật rừng, không kháng cáo, không viện cớ kẹt xe.'],['3','Chia tiền','Chị Nhi giữ bill. Ai tự nhiên “đi vệ sinh” lúc này sẽ bị cả bàn đuổi theo tận cửa.'],['4','Về an toàn','Uống xong thì gọi xe. Ly có thể đầy, bụng có thể no, nhưng tay lái thì tuyệt đối phải tỉnh.']];
 const FP='Nguồn: fptshop.com.vn, Foody, Google Maps và các bài review quán nhậu Bình Thạnh. Giá, giờ có thể thay đổi, nên gọi hỏi trước.';
 const BU='Nguồn: butl.vn, Foody và các bài review quán nhậu Gò Vấp; điểm Google cập nhật 3/2025. Giá, giờ có thể thay đổi.';
 const Q=(area,idx,name,joke,dishes,khen,can,price,unit,rate,hours,hsub,phone,addr,src)=>({t:'rest',area,idx,name,joke,dishes,khen,can,price,unit,rate,hours,hsub,phone,addr,src});
 const slides=[
 {t:'cover'},{t:'crew'},{t:'rules'},
-{t:'sec',cls:'f-tomato',num:'01',title:'BÌNH THẠNH',joke:'Ly bia lạnh tới mức mồ hôi ly còn nhiều hơn mồ hôi người.',count:'6 quán · giá từ 15k'},
-Q('bt',1,'Quán 366','Tên 366 như năm nhuận: cứ 4 năm mới thấy quán vắng khách.',
+{t:'sec',cls:'f-tomato',num:'01',title:'BÌNH THẠNH',joke:'Ly bia lạnh tới mức mồ hôi trên ly còn nhiều hơn mồ hôi người, mà người thì vẫn cười toe.',count:'6 quán · giá từ 15k'},
+Q('bt',1,'Quán 366','Tên 366 như năm nhuận: cứ 4 năm mới thấy quán vắng khách một lần, mà lần đó là do cúp điện.',
  [['Hàu nướng phô mai','~10–16k mỗi con theo khách'],['Sò huyết rang muối','món bán chạy nhất quán'],['Nghêu hấp sả','nhậu bia rất hợp']],
  ['Hải sản tươi, giá hợp lý (nhiều khách nhận xét)','Đông khách, bài nào cũng nhắc tên'],['18:00–21:00 hay hết bàn, nên đến sớm','Trong nhà hơi bí; vài món đã tăng giá'],
  {a:30,b:120,suf:'k'},'đồng / món',{r:4.1,max:5,txt:'/5',sub:'229 đánh giá trên Google (2/2025)'},'15:00','đến 23:00 mỗi ngày','0907 420 052','366 Chu Văn An, P.12, Bình Thạnh',FP),
-Q('bt',2,'Quán Cà Kê','Cà kê dê ngỗng tới khuya, chủ quán phải tắt đèn để nhắc khéo.',
+Q('bt',2,'Quán Cà Kê','Cà kê dê ngỗng tới khuya, chủ quán phải tắt bớt đèn để nhắc khéo, cả bàn lại tưởng đổi không khí lãng mạn.',
  [['Sụn gà chiên nước mắm','~60k theo 1 khách'],['Lẩu khổ qua thác lác','chả cá thác lác làm tay'],['Mực nướng muối ớt','mồi nhậu kinh điển']],
  ['Sụn gà giòn ngoài, dai trong, rất hợp bia','Lẩu thác lác được khen đáng tiền'],['Đông khách thì lên món chậm','Quán 2 tầng nằm trong hẻm, hơi khó tìm'],
  {a:50,b:110,suf:'k'},'đồng / người',{r:4.0,max:5,txt:'/5',sub:'Google · Foody 6,6/10 (146 bình luận)'},'17:00','đến 22:00 (các nguồn lệch)','0907 958 175','356/9 Bạch Đằng, P.14, Bình Thạnh',FP),
-Q('bt',3,'Ốc Hihi 22','Ăn ốc “hihi”, trả tiền cũng “hihi”, vì giá mềm hơn ruột ốc.',
+Q('bt',3,'Ốc Hihi 22','Ăn ốc “hihi”, trả tiền cũng “hihi”, vì giá mềm hơn cả ruột ốc luộc quá lửa.',
  [['Mâm ốc 7 món','~145k theo Foody'],['Ốc gai','khách khen nhiều'],['Ốc hương','ngon, nêm vừa miệng']],
  ['Ốc gai, ốc hương ngon, nguyên liệu tươi','Quán sạch sẽ, tặng trái cây tráng miệng (theo Foody)'],['Quán nhỏ, đông lúc 18:00–20:00','Càng ghẹ ít thịt; giá mâm ốc các nguồn lệch nhau'],
  {a:20,b:160,suf:'k'},'đồng / món',null,'11:00','đến 23:30 mỗi ngày','0913 095 590','32 Trần Quý Cáp, P.11, Bình Thạnh',FP),
-Q('bt',4,'Bồng Sơ Quán','Ăn lẩu đuôi bò xong, bụng tròn như cái nồi, ví nhẹ như đuôi bò vẫy.',
+Q('bt',4,'Bồng Sơ Quán','Ăn lẩu đuôi bò xong, bụng tròn như cái nồi, còn ví nhẹ như cái đuôi bò đang vẫy chào tạm biệt.',
  [['Lẩu đuôi bò','món đặc trưng của quán'],['Chân gà “quái thú”','được khách khen hơn lẩu'],['Món nhậu bình dân','gọi kèm cho đủ bàn']],
  ['Nước lẩu ngọt xương, thịt bò mềm','Quán 2 tầng, view bờ kè buổi tối, gần chân cầu Hoàng Hoa Thám'],['1 review cũ (2015) chê nhiều bột ngọt','Một trang ghi đã đóng cửa: gọi xác nhận trước khi đi'],
  {a:50,b:110,suf:'k'},'đồng / người',{r:6.8,max:10,txt:'/10',sub:'điểm Foody, mức trung bình'},'10:00','đến 23:00 (cần xác nhận)','0342 488 352','67/37 Đinh Tiên Hoàng, P.3, Bình Thạnh',FP),
-Q('bt',5,'Quán Út Trang','Nướng tại bàn: cháy là lỗi của mình, ngon là công của quán. Đời công bằng thế đấy.',
+Q('bt',5,'Quán Út Trang','Nướng tại bàn: cháy là lỗi của mình, ngon là công của quán. Đời công bằng thế đấy, đừng khóc.',
  [['Lẩu Thái','~150k, bài review gọi là món ngon nhất'],['Thỏ nướng muối ớt','món nướng tại bàn'],['Gan heo xào tỏi','mồi nhậu nhanh gọn']],
  ['Thực đơn đa dạng, khoảng 25 món nướng tại bàn','Giá hợp lý, khách nhận xét dễ chịu'],['Phục vụ hơi chậm, cơ sở vật chất khá cũ','Giờ mở lệch nhau (12:00–21:00 hoặc 07:00–22:00)'],
  {a:15,b:290,suf:'k'},'đồng / món',{r:4.0,max:5,txt:'/5',sub:'điểm Google theo các bài review'},'12:00','đến 21:00 (nguồn lệch)','0903 313 373','70 Bình Lợi, P.13, Bình Thạnh',FP),
-Q('bt',6,'Quán Gió Sông','Gió sông mát rượi, mát tới nỗi quên mất mình đã gọi lượt thứ 5.',
+Q('bt',6,'Quán Gió Sông','Gió sông mát rượi, mát tới nỗi cả bàn quên mất đã gọi lượt thứ 5, mà ai cũng bảo “lượt cuối”.',
  [['Cá lăng nướng muối ớt','món đặc trưng'],['Tôm sú nướng','hải sản nướng tại quán'],['Lẩu cua đồng, cua rang me','món sông nước']],
  ['Ngồi ven sông thoáng mát, hợp nhậu nhóm bạn','Thực đơn rộng: cua, ghẹ, cá lăng, tôm sú'],['Giá các nguồn lệch rất xa (50k đến 500k mỗi người), hỏi kỹ trước','Giờ mở lệch (7:00 đến 23:59); vài bài ghi nhầm địa chỉ'],
  {a:50,b:200,suf:'k'},'đồng / người (theo Foody)',{r:4.1,max:5,txt:'/5',sub:'điểm Google theo Greensm'},'09:30','đến 22:30 (nguồn lệch)','0918 661 771','106/47/2 Bình Lợi, P.13, Bình Thạnh',FP),
-{t:'sec',cls:'f-teal',num:'02',title:'GÒ VẤP',joke:'Mở mắt ra là thấy mồi, mở miệng ra là thấy bia.',count:'5 quán · có điểm Google thật'},
-Q('gv',1,'Tài Vượng 2','Vào quán “tài vượng”, ra về vượng bụng, vượng mỡ, còn ví thì vượng… sự nhẹ.',
+{t:'sec',cls:'f-teal',num:'02',title:'GÒ VẤP',joke:'Mở mắt ra là thấy mồi, mở miệng ra là thấy bia, mở ví ra là… thôi đừng mở.',count:'5 quán · có điểm Google thật'},
+Q('gv',1,'Tài Vượng 2','Vào quán “tài vượng”, ra về vượng bụng, vượng mỡ, còn ví thì vượng… sự nhẹ nhàng.',
  [['Lẩu ếch măng cay','kiểu miền Bắc, món chủ lực'],['Cá chép om dưa','đưa cơm, đưa bia'],['Sụn gà cháy tỏi','mồi giòn, giá mềm']],
  ['Lẩu ếch ngon, giá vừa phải','Nhân viên nhiệt tình, sân vườn thoáng mát'],['Nằm hơi lùi khỏi vòng xoay Phạm Văn Đồng','Giờ mở các nguồn lệch nhau, gọi trước'],
  {a:55,b:249,suf:'k'},'đồng / món',{r:4.4,max:5,txt:'/5',sub:'284 đánh giá trên Google'},'10:30','đến 02:00 (theo Google)','0903 130 168','35 Phạm Văn Đồng, P.3, Gò Vấp',BU),
-Q('gv',2,'BBQ Garden','4,9 sao: cao hơn điểm thi của cả hội cộng lại rồi chia đôi.',
+Q('gv',2,'BBQ Garden','4,9 sao, cao hơn điểm thi của cả hội cộng lại rồi chia đôi, còn phải nhờ chị Nhi tính lại cho chắc.',
  [['Cuốn nấm bò','từ ~69k, khách khen nhiều'],['Ba chỉ bò Mỹ nướng','nướng không khói'],['Lẩu kim chi','gọi kèm nướng']],
  ['Nướng và lẩu không khói, ngồi không bị ám mùi','Tặng kim chi, rau, kem sau bữa (theo khách)'],['Giá các nguồn lệch (20k–500k/người), hỏi kỹ combo','Ngừng nhận order lúc ~22:00'],
  {pre:'~',a:150,b:200,suf:'k'},'đồng / người (ước tính)',{r:4.9,max:5,txt:'/5',sub:'2.737 đánh giá trên Google'},'11:00','đến 23:00 mỗi ngày','Xem trên Maps','108/4 Nguyễn Văn Khối, P.9, Gò Vấp',BU),
-Q('gv',3,'Tư Trì','Ăn bồ câu nướng xong đừng hỏi nó có mang thư của ai không.',
+Q('gv',3,'Tư Trì','Ăn bồ câu nướng xong, đừng hỏi nó có mang thư của ai không, kẻo lại nhớ người yêu cũ.',
  [['Bồ câu Nhật nướng','món đặc trưng'],['Gỏi hoa hẹ bao tử','mồi nhẹ, đỡ ngấy'],['Gà nướng mọi','hoặc lẩu cá lăng']],
  ['Google 4,1/5 từ 781 lượt, điểm ổn định','Thực đơn đa dạng, hợp nhóm đông'],['Nguồn chưa ghi giờ mở: gọi hỏi trước','Chưa có nhiều review chi tiết, nên xem thêm trên Maps'],
  {a:100,b:200,suf:'k'},'đồng / người',{r:4.1,max:5,txt:'/5',sub:'781 đánh giá trên Google'},'Hỏi quán','nguồn chưa ghi giờ mở','Xem trên Maps','499 Lê Văn Thọ, P.8, Gò Vấp',BU),
-Q('gv',4,'Lộ Thiên Quán','Quán lộ thiên: mưa thì “lộ”, nắng thì “thiên”, phải gọi thêm bia để chữa cháy.',
+Q('gv',4,'Lộ Thiên Quán','Quán lộ thiên: mưa thì “lộ”, nắng thì “thiên”, nên phải gọi thêm bia để chữa cháy cả hai.',
  [['Bồ câu rôti','món có tiếng của quán'],['Gà tiềm ớt hiểm','cay nóng, hợp trời mát'],['Cá điêu hồng hấp','kiểu Hồng Kông']],
  ['Không gian rộng, giá bình dân','Mở khuya tới 01:00, tiện nhậu muộn'],['Điểm Google thấp nhất nhóm (3,8/5)','Có 2 chi nhánh, nhớ chọn đúng địa chỉ'],
  {a:120,b:150,suf:'k'},'đồng / người',{r:3.8,max:5,txt:'/5',sub:'927 đánh giá trên Google'},'11:00','đến 01:00 sáng','Xem trên Maps','222 Nguyễn Oanh, P.17, Gò Vấp (còn CN 526 Lê Quang Định)',BU),
-Q('gv',5,'Núi Ngự Quán','Tên quán là Núi, nhậu xong mới thấy núi thật: núi vỏ lon chất trước mặt.',
+Q('gv',5,'Núi Ngự Quán','Tên quán là Núi, nhậu xong mới thấy núi thật: núi vỏ lon chất cao tới nỗi anh Kiên ngồi sau không thấy ai.',
  [['Cá lóc nướng trui','món chủ lực của quán'],['Lẩu mắm miền Tây','đậm đà, ăn nóng'],['Tôm nướng muối ớt','mồi nhậu hợp bia']],
  ['Sân vườn thoáng, có view sông','Giá hợp lý, khoảng 100–150k mỗi người'],['Có khách chê cơm chiên hơi khô, thịt bò hơi dai','Cuối tuần đông, nên đặt bàn trước'],
  {a:100,b:150,suf:'k'},'đồng / người',{r:4.0,max:5,txt:'/5',sub:'698 đánh giá trên Google'},'Hỏi quán','nguồn chưa ghi giờ mở','Xem trên Maps','245/25 Đường số 20, P.5, Gò Vấp',BU),
@@ -343,7 +343,7 @@ requestAnimationFrame(draw);
 
 document.getElementById('srcbtn').onclick=e=>{e.preventDefault();e.stopPropagation();const f=els[cur].querySelector('.foot'),pop=document.getElementById('srcpop');pop.textContent=f?f.textContent:'Slide này không dùng số liệu bên ngoài.';pop.classList.toggle('open')};
 const esc=t=>String(t||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const FUN=['Quán do hội tự phát hiện: nếu dở thì người góp trả tiền.','Người góp quán chịu trách nhiệm… ăn trước để thử độc.','Quán này chưa có sao, nhưng có tâm của người giới thiệu.','Nghe nói ngon. Nghe ai? Nghe người góp, tin hay không tùy bụng.'];
+const FUN=['Quán do hội tự phát hiện: nếu dở thì người góp trả tiền, nếu ngon thì người góp tự nhận công.','Người góp quán chịu trách nhiệm… ăn trước để thử độc, và kể lại thật cảm động trên nhóm chat.','Quán này chưa có sao trên Maps, nhưng có tâm của người giới thiệu, và có cả lời thề sẽ không dở.','Nghe nói ngon. Nghe ai? Nghe người góp. Tin hay không tùy bụng, nhưng đói thì chắc chắn là thật.'];
 let gopList=[];try{gopList=JSON.parse(localStorage.getItem('dbt_gop')||'[]')}catch(e){}
 function userSlide(d,idx){const tt=['cube','flip','zoom','spin'][idx%4];return `<section class="slide t-${tt} gv usr" data-k="user"><div class="rl"><div data-a style="--i:0"><span class="chip">Hội góp · bởi ${esc(d.by||'ẩn danh')}</span></div><h2 data-a style="--i:1">${esc(d.name)}</h2><p class="joke" data-a style="--i:2">“${FUN[idx%FUN.length]}”</p><div class="dishes"><div class="dish" data-a="flip" style="--i:3"><p class="k2">Nên gọi</p><h3>${esc(d.dish||'Hỏi người góp')}</h3><p>do người góp gợi ý</p></div></div><div class="cols"><div class="col good" data-a style="--i:5"><h4>Vì sao nên đi</h4><ul><li>${esc(d.why||'Người góp chưa ghi lý do, hỏi trực tiếp nhé.')}</li></ul></div></div><p class="addr" data-a style="--i:6">${esc(d.addr)} · ${esc(d.area)}</p></div><div class="rr" data-a="right" style="--i:2"><div class="tilt"><div class="glare"></div><div class="head"><p class="k" style="color:var(--ink)">Khoảng giá</p></div><div class="body"><p class="price sm" style="font-size:56px;white-space:normal">${esc(d.price||'Chưa ghi giá')}</p><div class="sep"></div><p class="s">Thông tin do người góp cung cấp, chưa kiểm chứng. Nên xem điểm và giờ mở trên Maps.</p><a class="btn" href="${maps(d.name,d.addr)}" target="_blank" rel="noopener">Mở Google Maps</a><a class="btn" style="background:#fff;color:var(--ink);border:3px solid var(--ink)" href="#" onclick="delGop(${d.id});return false">Xóa slide này</a></div></div></div></section>`}
 function insertGop(d,go){const planEl=els.find(e=>e.dataset.k==='plan');const idx=els.indexOf(planEl);const wrapEl=document.createElement('div');wrapEl.innerHTML=userSlide(d,idx);const el=wrapEl.firstElementChild;host.insertBefore(el,planEl);els=[...host.children];N=els.length;if(go){show(els.indexOf(el))}else{show(Math.max(cur,0))}}
