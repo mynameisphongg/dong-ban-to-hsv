@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Quán nhậu ngon giá rẻ - Hội ĐỘNG BÀN TƠ HSV</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Oswald:wght@500..700&family=Be+Vietnam+Pro:ital,wght@0,400;0,600;1,400&display=swap">
+<style>
+:root{--dark:#0F0B1A;--card:#241A44;--card2:#3A2A6B;--cream:#F6F1E7;--muted:#C9C0D8;--amber:#FFB547;--pink:#FF6BA6;--ease:cubic-bezier(.2,.8,.2,1)}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:#07050f;overflow:hidden;font-family:'Be Vietnam Pro',Arial,sans-serif;color:var(--cream);-webkit-font-smoothing:antialiased}
+#wrap{position:fixed;inset:0;display:flex;align-items:center;justify-content:center}
+#stage{position:relative;width:1920px;height:1080px;flex:none;transform-origin:center center;background:var(--dark);overflow:hidden;box-shadow:0 0 120px rgba(122,92,255,.25)}
+#bg{position:absolute;inset:0;width:1920px;height:1080px}
+.slide{position:absolute;inset:0;padding:110px 128px 150px;visibility:hidden;opacity:0;transform:scale(1.05);transition:opacity .6s ease,transform 1s var(--ease),visibility 0s .6s}
+.slide.on{visibility:visible;opacity:1;transform:none;transition:opacity .6s ease,transform 1s var(--ease),visibility 0s}
+.fill{position:absolute;inset:0;background:var(--amber);opacity:0;transition:opacity .6s ease;z-index:-1}
+.slide.sec .fill{opacity:1}
+[data-a]{opacity:0;transform:translateY(56px);filter:blur(12px);transition:opacity .8s var(--ease),transform .9s var(--ease),filter .8s var(--ease)}
+.slide.on [data-a]{opacity:1;transform:none;filter:none;transition-delay:calc(var(--i,0)*90ms + 650ms)}
+.slide:not(.on) [data-a]{transition-duration:.3s;transition-delay:0s}
+h1,h2,h3,.price,.num,.bignum,.v,.av{font-family:'Oswald',Arial,sans-serif;font-weight:700;margin:0}
+p{margin:0}
+h1{font-size:200px;line-height:1;letter-spacing:4px}
+h2{font-size:84px;line-height:1.1;margin:8px 0 40px}
+h3{font-size:36px;line-height:1.15}
+.eyebrow{font-size:26px;font-weight:600;letter-spacing:6px;text-transform:uppercase;color:var(--amber)}
+.foot{position:absolute;left:128px;bottom:96px;width:1664px;font-size:24px;color:var(--muted)}
+.ch{display:inline-block}
+/* cover */
+.cover h1.g{background:linear-gradient(90deg,#FFB547,#FF6BA6);-webkit-background-clip:text;background-clip:text;color:transparent}
+.cover .eyebrow{margin-top:120px}
+.cover .ch{background:inherit;-webkit-background-clip:text;background-clip:text}
+.hsv{font-size:260px;color:var(--cream)}
+.sub{font-size:36px;color:var(--muted);max-width:1200px;margin-top:32px}
+.bar{width:420px;height:8px;border-radius:4px;background:var(--amber);margin-top:48px;transform-origin:left}
+.slide [data-a].bar{transform:scaleX(0);filter:none}
+.slide.on [data-a].bar{transform:none}
+.end h1{font-size:360px;margin-top:90px}
+.note{font-size:26px;color:var(--muted);margin-top:40px;max-width:1300px}
+/* cards */
+.crewgrid{display:grid;grid-template-columns:repeat(3,536px);gap:20px 28px}
+.crew{display:flex;gap:20px;align-items:center;background:var(--card);border-radius:24px;padding:20px 24px}
+.crew .av{width:76px;height:76px;border-radius:50%;background:var(--amber);color:var(--dark);font-size:44px;line-height:76px;text-align:center;flex:none}
+.crew p{font-size:24px;color:var(--muted);line-height:1.3}
+.rulegrid{display:grid;grid-template-columns:repeat(4,392px);gap:32px;margin-top:20px}
+.rule{background:var(--card);border-radius:28px;padding:40px 32px}
+.rule .num{font-size:96px;color:var(--amber);line-height:1}
+.rule h3{margin:16px 0 12px;font-size:44px}
+.rule p:last-child{font-size:26px;color:var(--muted)}
+[data-a].crew,[data-a].rule,[data-a].bk{transform:translateY(60px) scale(.88)}
+.slide.on [data-a].crew,.slide.on [data-a].rule,.slide.on [data-a].bk{transform:none}
+/* section */
+.sec{color:var(--dark)}
+.bignum{font-size:300px;line-height:1;color:rgba(15,11,26,.18)}
+.sec h1{font-size:190px;margin-top:-60px}
+.secjoke{font-size:40px;font-weight:600;margin-top:24px;max-width:1300px}
+.seccount{font-size:28px;font-weight:600;letter-spacing:4px;text-transform:uppercase;margin-top:32px}
+/* restaurant */
+.rest{display:flex;gap:64px}
+.rl{width:1020px;display:flex;flex-direction:column}
+.rest h2{font-size:112px;margin:8px 0 16px}
+.joke{font-size:36px;font-style:italic;color:var(--pink);max-width:1000px}
+.stats{display:flex;gap:24px;margin-top:36px}
+.stat{background:var(--card);border-radius:24px;padding:24px 32px;width:498px}
+.k{font-size:24px;letter-spacing:3px;text-transform:uppercase;color:var(--muted)}
+.stat .v{font-size:64px;color:var(--amber);line-height:1.1}
+.stat .s{font-size:24px;color:var(--muted)}
+.meter{height:10px;border-radius:5px;background:rgba(255,255,255,.12);margin-top:10px;overflow:hidden}
+.meter i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--amber),var(--pink));border-radius:5px;transition:width 1.6s var(--ease) 1.2s}
+.slide.on .meter i{width:var(--w)}
+.dish{font-size:30px;margin-top:32px}
+.dish b{color:var(--amber)}
+.addr{font-size:26px;color:var(--muted);margin-top:16px}
+.rr{width:580px;height:560px;margin-top:80px;background:linear-gradient(160deg,var(--card2),var(--card));border-radius:36px;padding:40px;position:relative;box-shadow:0 30px 80px rgba(0,0,0,.4)}
+.price{font-size:130px;line-height:1.05;color:var(--amber);margin-top:16px;white-space:nowrap}
+.unit{font-size:28px;color:var(--muted);margin-top:8px}
+.btn{display:block;margin-top:40px;background:var(--amber);border-radius:20px;padding:20px 24px;text-align:center;font-size:30px;font-weight:600;color:var(--dark);text-decoration:none;transition:transform .3s var(--ease),box-shadow .3s}
+.btn:hover{transform:translateY(-4px) scale(1.02);box-shadow:0 14px 40px rgba(255,181,71,.45)}
+.rr .btn{position:absolute;left:40px;right:40px;bottom:40px;margin:0}
+/* backup + table */
+.bkgrid{display:grid;grid-template-columns:repeat(4,392px);gap:32px}
+.bk{background:var(--card);border-radius:28px;padding:32px;height:520px;position:relative}
+.bk .r{font-size:24px;color:var(--muted);margin-top:12px}
+.bk .pr{font-size:32px;color:var(--amber);font-weight:600;margin-top:16px}
+.bk .t{font-size:26px;margin-top:12px}
+.bk .btn{position:absolute;left:32px;right:32px;bottom:32px;margin:0;font-size:26px;padding:14px}
+table{width:1664px;border-collapse:collapse;font-size:28px}
+th{background:var(--amber);color:var(--dark);text-align:left;padding:12px 24px;font-weight:600}
+td{padding:12px 24px;border-bottom:2px solid var(--card2)}
+tr[data-a]{display:table-row;transform:translateX(-60px)}
+.slide.on tr[data-a]{transform:none}
+/* chrome */
+#curtain{position:absolute;inset:0;z-index:50;pointer-events:none;background:linear-gradient(100deg,#FF6BA6,#FFB547);transform:translateX(-101%)}
+#curtain2{position:absolute;inset:0;z-index:49;pointer-events:none;background:#7A5CFF;transform:translateX(-101%)}
+#progress{position:absolute;left:0;bottom:0;height:8px;background:linear-gradient(90deg,var(--amber),var(--pink));width:0;z-index:60;transition:width .8s var(--ease)}
+#hud{position:absolute;right:48px;bottom:40px;z-index:60;display:flex;gap:16px;align-items:center;font-size:24px;color:var(--muted)}
+#hud button{all:unset;cursor:pointer;width:56px;height:56px;border-radius:50%;background:rgba(255,255,255,.1);text-align:center;line-height:56px;font-size:30px;color:var(--cream);transition:background .3s}
+#hud button:hover{background:var(--amber);color:var(--dark)}
+.sec ~ #hud{color:var(--dark)}
+#hint{position:absolute;left:48px;bottom:44px;z-index:60;font-size:22px;color:var(--muted);transition:opacity 1s}
+@media (prefers-reduced-motion:reduce){*{transition-duration:.01s!important;transition-delay:0s!important}}
+</style>
+</head>
+<body>
+<div id="wrap"><div id="stage">
+<canvas id="bg" width="1920" height="1080"></canvas>
+<div id="slides"></div>
+<div id="curtain2"></div><div id="curtain"></div>
+<div id="progress"></div>
+<div id="hint">Bấm mũi tên ← → hoặc phím cách để chuyển slide · F: toàn màn hình</div>
+<div id="hud"><span id="count">1 / 1</span><button id="prev" aria-label="Slide trước">‹</button><button id="next" aria-label="Slide sau">›</button></div>
+</div></div>
+<script>
+const AM='#FFB547';
+const maps=(n,a)=>'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(n+' '+a+' Hồ Chí Minh');
+const split=(t,s=0)=>[...t].map((c,i)=>c===' '?' ':`<span class="ch" data-a style="--i:${s+i*.5}">${c}</span>`).join('');
+const FP='Nguồn: bài top quán nhậu Bình Thạnh (fptshop.com.vn). Giá, giờ có thể thay đổi, nên gọi hỏi trước.';
+const BU='Nguồn: bài top quán nhậu Gò Vấp (butl.vn), điểm Google cập nhật 3/2025. Giá, giờ có thể thay đổi.';
+const crew=[['Giang','Trưởng ban cổ vũ: tiếng cười to nhất quán.'],['Khánh','Người hô “Dzô!” đầu tiên, khi chưa ai kịp ngồi.'],['Anh Kiên','Đại ca của bàn: ly nào cũng “anh xin”.'],['Chị Nhi','Giám đốc ngân sách, soi hóa đơn nhanh hơn máy scan.'],['Mai','Chuyên gia gọi món: menu chưa mở đã biết món nào ngon.'],['Truyền','Thánh kể chuyện: một chuyện kể ba lần vẫn cười.'],['Phong','Kiến trúc sư slide, tự phong Bộ trưởng Bộ Nhậu.'],['Tú','Chuyên gia “đi vệ sinh” đúng lúc tính tiền.'],['Nhân','Ít nói nhưng gắp mồi nhanh nhất bàn.']];
+const rules=[['01','Giá rẻ','Mức giá đa số từ vài chục nghìn mỗi món. Ví vẫn còn thở sau tối thứ 6.'],['02','Đồ ăn ngon','Chỉ chọn quán được nhiều bài review nhắc tên, món đặc trưng rõ ràng.'],['03','Đánh giá thật','Điểm sao và số lượt đánh giá lấy từ Google Maps. Quán nào chưa có số thì ghi rõ.'],['04','Gần nhà','Chỉ trong Bình Thạnh, Gò Vấp. Đi 15 phút là tới, không ai phải đi xa.']];
+const plan=[['1','Chốt quán','Bình chọn trong nhóm trước 17:00 thứ 6. Ai chưa chọn thì ăn theo số đông.'],['2','Tập trung','Hẹn giờ cụ thể, ai đến trễ thì phạt ly đầu.'],['3','Chia tiền','Chị Nhi giữ bill, chia đều cuối buổi. Không ai được “đi vệ sinh” lúc này.'],['4','Về an toàn','Uống có trách nhiệm. Đã uống thì gọi xe, không lái xe.']];
+// price: pre, a, b, suf ; rating: r, n
+const R=(area,idx,name,joke,price,unit,rating,sub,hours,hsub,dish,addr,src)=>({t:'rest',area,idx,name,joke,price,unit,rating,sub,hours,hsub,dish,addr,src});
+const slides=[
+{t:'cover'},{t:'crew'},{t:'rules'},
+{t:'sec',num:'01',title:'BÌNH THẠNH',joke:'Quận của những chiếc bàn nhựa và những ly bia lạnh toát mồ hôi.',count:'4 quán đáng thử · giá từ 20k'},
+R('Bình Thạnh',1,'Quán 366','Tên là con số, nhưng hóa đơn không có nhiều số 0.',{a:30,b:120,suf:'k'},'đồng / món',null,'Top list: nhiều bài review nhắc tên','15:00','đến 23:00 mỗi ngày','sò huyết rang muối, hàu phô mai, gỏi trộn tôm mực chua cay.','366 Chu Văn An, P.12, Bình Thạnh',FP),
+R('Bình Thạnh',2,'Quán Cà Kê','Ngồi cà kê dê ngỗng thoải mái, tên quán đã cho phép sẵn.',{a:50,b:110,suf:'k'},'đồng / món',null,'Bình dân: sụn gà chiên là món hot','17:00','đến 22:00 mỗi ngày','sụn gà chiên nước mắm, các món nhậu bình dân.','356/9 Bạch Đằng, P.14, Bình Thạnh',FP),
+R('Bình Thạnh',3,'Ốc Hihi 22','Ăn ốc xong cười “hihi”, nhìn hóa đơn cười tiếp.',{a:20,b:160,suf:'k'},'đồng / món',null,'Ốc tươi, chế biến sạch, vừa miệng','11:00','đến 23:30 mỗi ngày','combo 7 loại ốc, ốc xào, ốc hấp.','32 Trần Quý Cáp, P.11, Bình Thạnh',FP),
+R('Bình Thạnh',4,'Bồng Sơ Quán','Lẩu đuôi bò: đuôi thì dài, giá thì ngắn.',{a:50,b:110,suf:'k'},'đồng / món',null,'Món đặc trưng: lẩu đuôi bò','10:00','đến 23:00 mỗi ngày','lẩu đuôi bò, các món nhậu kèm.','67/37 Đinh Tiên Hoàng, P.3, Bình Thạnh',FP),
+{t:'sec',num:'02',title:'GÒ VẤP',joke:'Thủ phủ của quán nhậu: đi đâu cũng thấy mồi, thấy bia.',count:'4 quán chọn lọc · có điểm Google thật'},
+R('Gò Vấp',1,'Tài Vượng 2','Quán chúc “tài vượng”, nhậu xong ví vẫn vượng.',{a:55,b:249,suf:'k'},'đồng / món',{r:4.4,n:284},'đánh giá trên Google','10:30','đến 02:00 sáng','lẩu ếch măng cay, lươn bằm xúc bánh đa, sụn gà cháy tỏi.','35 Phạm Văn Đồng, P.3, Gò Vấp',BU),
+R('Gò Vấp',2,'BBQ Garden','4,9 sao: cao hơn điểm thi cuối kỳ của cả hội cộng lại.',{a:20,b:250,suf:'k'},'đồng / người',{r:4.9,n:2737},'đánh giá trên Google','11:00','đến 23:00 mỗi ngày','ba chỉ bò Mỹ nướng, tôm nướng mỡ hành, lẩu kim chi.','108/4 Nguyễn Văn Khối, P.9, Gò Vấp',BU),
+R('Gò Vấp',3,'Những Người Bạn','Tên quán đúng đề bài: cả hội “những người bạn” ngồi chung một bàn.',{pre:'từ ~',a:55,suf:'k'},'đồng / món (theo 1 nguồn)',{r:4.2,n:3042},'đánh giá trên Google','09:00','đến 22:00 mỗi ngày','vịt cỏ tùng xẻo, sườn nướng, nem cua bể.','14 Phan Văn Trị, P.7, Gò Vấp',BU),
+R('Gò Vấp',4,'Hầm Rượu Trần Long','Vào hầm rượu nhớ cẩn thận, đừng để ai “hầm” luôn cả ví.',{pre:'từ ',a:49,suf:'k'},'đồng / món',{r:4.3,n:149},'đánh giá trên Google','09:30','đến 23:59 mỗi ngày','bò Fuji nướng đá, salad ức vịt, cá mú hấp Hồng Kông.','545 Nguyễn Oanh, P.17, Gò Vấp',BU),
+{t:'backup'},{t:'compare'},{t:'plan'},{t:'end'}];
+const bk=[['Lộ Thiên Quán','3,8/5 · 927 đánh giá','120–150k / người','222 Nguyễn Oanh, P.17, Gò Vấp','Lộ thiên thật: trời thoáng, bia mát.'],['Tư Trì','4,1/5 · 781 đánh giá','100–200k / người','499 Lê Văn Thọ, P.8, Gò Vấp','Gà nướng mọi, lẩu cá lăng.'],['Núi Ngự Quán','4,0/5 · 698 đánh giá','Giá đang cập nhật','245/25 Đường số 20, P.5, Gò Vấp','Cá lóc nướng trui, lẩu mắm.'],['Út Trang','Bình Thạnh · bình dân','15–290k / món','70 Bình Lợi, P.13, Bình Thạnh','Thực đơn đa dạng, giá dễ chịu.']];
+const rows=[['Quán 366','Bình Thạnh','30–120k','Top list'],['Cà Kê','Bình Thạnh','50–110k','Bình dân'],['Ốc Hihi 22','Bình Thạnh','20–160k','Ốc tươi'],['Bồng Sơ Quán','Bình Thạnh','50–110k','Lẩu bò'],['Tài Vượng 2','Gò Vấp','55–249k','4,4/5 (284)'],['BBQ Garden','Gò Vấp','20–250k','4,9/5 (2.737)'],['Những Người Bạn','Gò Vấp','từ ~55k','4,2/5 (3.042)'],['Hầm Rượu Trần Long','Gò Vấp','từ 49k','4,3/5 (149)']];
+function build(s){
+ switch(s.t){
+ case 'cover':return`<section class="slide cover"><p class="eyebrow" data-a style="--i:0">Hội nhậu chính thức · Tối thứ 6</p><h1 class="g">${split('ĐỘNG BÀN TƠ',2)}</h1><h1 class="hsv" data-a style="--i:12">HSV</h1><p class="sub" data-a style="--i:15">Bản đồ nhậu Sài Gòn: Bình Thạnh – Gò Vấp. Ngon, giá rẻ, có đánh giá thật và link Google Maps.</p><div class="bar" data-a style="--i:17"></div></section>`;
+ case 'crew':return`<section class="slide"><p class="eyebrow" data-a style="--i:0">Đội hình tối thứ 6</p><h2 data-a style="--i:1">9 chiến binh ĐỘNG BÀN TƠ</h2><div class="crewgrid">${crew.map((c,i)=>`<div class="crew" data-a style="--i:${3+i}"><div class="av">${c[0].replace('Anh ','').replace('Chị ','')[0]}</div><div><h3>${c[0]}</h3><p>${c[1]}</p></div></div>`).join('')}</div></section>`;
+ case 'rules':return`<section class="slide"><p class="eyebrow" data-a style="--i:0">Tiêu chí chọn quán</p><h2 data-a style="--i:1">4 điều kiện để lên sàn</h2><div class="rulegrid">${rules.map((c,i)=>`<div class="rule" data-a style="--i:${3+i*1.5}"><p class="num">${c[0]}</p><h3>${c[1]}</h3><p>${c[2]}</p></div>`).join('')}</div></section>`;
+ case 'sec':return`<section class="slide sec"><div class="fill"></div><p class="bignum" data-a style="--i:0">${s.num}</p><h1>${split(s.title,1)}</h1><p class="secjoke" data-a style="--i:12">${s.joke}</p><p class="seccount" data-a style="--i:14">${s.count}</p></section>`;
+ case 'rest':{
+  const p=s.price;const price=`${p.pre||''}<span data-count="${p.a}">0</span>${p.b?'–<span data-count="'+p.b+'">0</span>':''}${p.suf||''}`;
+  const r=s.rating;
+  const stat=r?`<p class="v"><span data-count="${r.r}" data-dec="1">0</span>/5</p><div class="meter"><i style="--w:${r.r/5*100}%"></i></div><p class="s"><span data-count="${r.n}">0</span> ${s.sub}</p>`:`<p class="v">Top list</p><p class="s">${s.sub}</p>`;
+  return`<section class="slide rest"><div class="rl"><p class="eyebrow" data-a style="--i:0">${s.area} · Quán ${s.idx}</p><h2 data-a style="--i:1">${s.name}</h2><p class="joke" data-a style="--i:2">“${s.joke}”</p><div class="stats"><div class="stat" data-a style="--i:3"><p class="k">Điểm Google</p>${stat}</div><div class="stat" data-a style="--i:4"><p class="k">Giờ mở cửa</p><p class="v">${s.hours}</p><p class="s">${s.hsub}</p></div></div><p class="dish" data-a style="--i:5"><b>Nên gọi:</b> ${s.dish}</p><p class="addr" data-a style="--i:6">${s.addr}</p></div><div class="rr" data-a style="--i:2"><p class="k">Khoảng giá</p><p class="price">${price}</p><p class="unit">${s.unit}</p><a class="btn" href="${maps(s.name,s.addr)}" target="_blank" rel="noopener">Mở Google Maps</a></div><p class="foot" data-a style="--i:7">${s.src}</p></section>`;}
+ case 'backup':return`<section class="slide"><p class="eyebrow" data-a style="--i:0">Phương án dự phòng</p><h2 data-a style="--i:1">Hết chỗ thì còn 4 cái tên này</h2><div class="bkgrid">${bk.map((b,i)=>`<div class="bk" data-a style="--i:${3+i*1.5}"><h3>${b[0]}</h3><p class="r">${b[1]}</p><p class="pr">${b[2]}</p><p class="t">${b[4]}</p><a class="btn" href="${maps(b[0],b[3])}" target="_blank" rel="noopener">Google Maps</a></div>`).join('')}</div><p class="foot" data-a style="--i:9">Nguồn: butl.vn, fptshop.com.vn. Điểm Google cập nhật 3/2025.</p></section>`;
+ case 'compare':return`<section class="slide"><p class="eyebrow" data-a style="--i:0">Tổng kết</p><h2 data-a style="--i:1">8 quán, một bảng, hết cãi nhau</h2><table><tr data-a style="--i:2"><th>Quán</th><th>Khu vực</th><th>Giá (đồng)</th><th>Điểm Google</th></tr>${rows.map((r,i)=>`<tr data-a style="--i:${3+i}">${r.map(c=>`<td>${c}</td>`).join('')}</tr>`).join('')}</table><p class="foot" data-a style="--i:12">Điểm Google lấy từ bài review, cập nhật 3/2025. Bình Thạnh chưa có số sao: xem trực tiếp trên Maps.</p></section>`;
+ case 'plan':return`<section class="slide"><p class="eyebrow" data-a style="--i:0">Kế hoạch tối thứ 6</p><h2 data-a style="--i:1">Luật chơi của ĐỘNG BÀN TƠ</h2><div class="rulegrid">${plan.map((c,i)=>`<div class="rule" data-a style="--i:${3+i*1.5}"><p class="num">${c[0]}</p><h3>${c[1]}</h3><p>${c[2]}</p></div>`).join('')}</div></section>`;
+ case 'end':return`<section class="slide cover end"><h1 class="g">${split('DZÔ!',0)}</h1><p class="sub" data-a style="--i:6">Hẹn cả hội tối thứ 6. Phong, Giang, Khánh, anh Kiên, chị Nhi, Mai, Truyền, Tú, Nhân.</p><div class="bar" data-a style="--i:8"></div><p class="note" data-a style="--i:9">Giá và giờ mở cửa lấy từ các bài review, có thể đã thay đổi. Nên gọi trước khi đi. Uống có trách nhiệm.</p></section>`;}
+}
+const host=document.getElementById('slides');
+host.innerHTML=slides.map(build).join('');
+const els=[...host.children];
+const fmt=(v,d)=>{let s=v.toFixed(d);let[i,f]=s.split('.');i=i.replace(/\B(?=(\d{3})+(?!\d))/g,'.');return f?i+','+f:i};
+function counters(el){el.querySelectorAll('[data-count]').forEach(n=>{const to=+n.dataset.count,d=+(n.dataset.dec||0),t0=performance.now()+900,dur=1500;n.textContent=fmt(0,d);(function f(t){const k=Math.max(0,Math.min(1,(t-t0)/dur)),e=1-Math.pow(1-k,3);n.textContent=fmt(to*e,d);if(k<1&&el.classList.contains('on'))requestAnimationFrame(f)})(performance.now());})}
+let cur=-1,busy=false;
+const N=els.length,curtain=document.getElementById('curtain'),curtain2=document.getElementById('curtain2');
+function show(i){els.forEach((e,k)=>e.classList.toggle('on',k===i));cur=i;document.getElementById('count').textContent=(i+1)+' / '+N;document.getElementById('progress').style.width=((i+1)/N*100)+'%';document.getElementById('hud').style.color=slides[i].t==='sec'?'#0F0B1A':'';location.hash=i+1;counters(els[i]);document.getElementById('hint').style.opacity=i===0?1:0}
+function go(i,dir=1){if(busy||i<0||i>=N||i===cur)return;busy=true;
+ const a=(dir>0?[ 'translateX(-101%)','translateX(0)','translateX(101%)']:['translateX(101%)','translateX(0)','translateX(-101%)']);
+ const o={duration:1000,easing:'cubic-bezier(.7,0,.3,1)'};
+ curtain2.animate({transform:a,offset:[0,.5,1]},{...o,duration:1000});
+ curtain.animate({transform:a,offset:[0,.5,1]},{...o,duration:1000,delay:120,fill:'backwards'});
+ setTimeout(()=>show(i),620);setTimeout(()=>busy=false,1150)}
+const next=()=>go(cur+1,1),prev=()=>go(cur-1,-1);
+document.addEventListener('keydown',e=>{if(['ArrowRight','ArrowDown','PageDown',' ','Enter'].includes(e.key)){e.preventDefault();next()}else if(['ArrowLeft','ArrowUp','PageUp','Backspace'].includes(e.key)){e.preventDefault();prev()}else if(e.key==='Home')go(0,-1);else if(e.key==='End')go(N-1,1);else if(e.key==='f'||e.key==='F'){document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen()}});
+document.getElementById('next').onclick=e=>{e.stopPropagation();next()};
+document.getElementById('prev').onclick=e=>{e.stopPropagation();prev()};
+document.getElementById('stage').addEventListener('click',e=>{if(e.target.closest('a,button'))return;const r=e.currentTarget.getBoundingClientRect();(e.clientX-r.left>r.width*.3)?next():prev()});
+let tx=0;addEventListener('touchstart',e=>tx=e.touches[0].clientX);addEventListener('touchend',e=>{const d=e.changedTouches[0].clientX-tx;if(Math.abs(d)>50)d<0?next():prev()});
+function fit(){const s=Math.min(innerWidth/1920,innerHeight/1080);document.getElementById('stage').style.transform=`scale(${s})`}
+addEventListener('resize',fit);fit();
+// animated aurora background
+const cv=document.getElementById('bg'),cx=cv.getContext('2d');let mx=0,my=0;
+addEventListener('mousemove',e=>{mx=e.clientX/innerWidth-.5;my=e.clientY/innerHeight-.5});
+const blobs=[[1500,200,520,'255,107,166',.0007,0],[300,900,520,'255,181,71',.0009,2],[1100,1000,420,'122,92,255',.0006,4],[300,150,360,'122,92,255',.0008,1]];
+const dots=Array.from({length:60},()=>({x:Math.random()*1920,y:Math.random()*1080,r:1+Math.random()*3,v:.15+Math.random()*.5,p:Math.random()*6}));
+function draw(t){cx.clearRect(0,0,1920,1080);cx.globalCompositeOperation='lighter';
+ blobs.forEach(([x,y,r,c,sp,ph])=>{const px=x+Math.sin(t*sp+ph)*140+mx*80,py=y+Math.cos(t*sp*1.3+ph)*100+my*60;const g=cx.createRadialGradient(px,py,0,px,py,r);g.addColorStop(0,`rgba(${c},.38)`);g.addColorStop(1,`rgba(${c},0)`);cx.fillStyle=g;cx.fillRect(0,0,1920,1080)});
+ cx.globalCompositeOperation='source-over';
+ dots.forEach(d=>{d.y-=d.v;if(d.y<-10){d.y=1090;d.x=Math.random()*1920}cx.globalAlpha=.25+.25*Math.sin(t*.002+d.p);cx.fillStyle='#F6F1E7';cx.beginPath();cx.arc(d.x+mx*30*d.r,d.y,d.r,0,6.3);cx.fill()});cx.globalAlpha=1;
+ requestAnimationFrame(draw)}
+requestAnimationFrame(draw);
+const start=Math.max(0,Math.min(N-1,(parseInt(location.hash.slice(1))||1)-1));
+setTimeout(()=>show(start),150);
+</script>
+</body>
+</html>
